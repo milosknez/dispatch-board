@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dispatch Board</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-left">
+      <div class="logo">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="1" y="3" width="15" height="13" rx="2"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/>
+          <circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>
+        </svg>
+      </div>
+      <h1>Dispatch Board</h1>
+    </div>
+    <div class="header-right">
+      <button class="btn btn-outline" id="exportBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        Export CSV
+      </button>
+      <button class="btn btn-primary" id="addLoadBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+        New Load
+      </button>
+    </div>
+  </header>
+
+  <!-- Dashboard Stats -->
+  <section class="dashboard">
+    <div class="stat-card">
+      <div class="stat-icon total">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+        </svg>
+      </div>
+      <div class="stat-info">
+        <span class="stat-value" id="statTotal">0</span>
+        <span class="stat-label">Total Loads</span>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon transit">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="5 12 12 5 19 12"/><line x1="12" y1="19" x2="12" y2="5"/>
+        </svg>
+      </div>
+      <div class="stat-info">
+        <span class="stat-value" id="statTransit">0</span>
+        <span class="stat-label">In Transit</span>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon atstop">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+          <circle cx="12" cy="10" r="3"/>
+        </svg>
+      </div>
+      <div class="stat-info">
+        <span class="stat-value" id="statAtStop">0</span>
+        <span class="stat-label">At Stop</span>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon delayed">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+        </svg>
+      </div>
+      <div class="stat-info">
+        <span class="stat-value" id="statDelayed">0</span>
+        <span class="stat-label">Delayed</span>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon deliveries">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+      </div>
+      <div class="stat-info">
+        <span class="stat-value" id="statDeliveries">0</span>
+        <span class="stat-label">Deliveries</span>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon pickups">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v3"/>
+        </svg>
+      </div>
+      <div class="stat-info">
+        <span class="stat-value" id="statPickups">0</span>
+        <span class="stat-label">Pickups</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filters -->
+  <section class="filters">
+    <div class="search-box">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input type="text" id="searchInput" placeholder="Search loads, drivers, brokers...">
+    </div>
+    <div class="filter-group">
+      <select id="driverFilter">
+        <option value="">All Drivers</option>
+      </select>
+      <select id="brokerFilter">
+        <option value="">All Brokers</option>
+      </select>
+      <select id="statusFilter">
+        <option value="">All Status</option>
+        <option value="DEL">Delivery</option>
+        <option value="PU">Pickup</option>
+        <option value="SO1">Stop Off</option>
+      </select>
+      <select id="conditionFilter">
+        <option value="">All Conditions</option>
+        <option value="good">On Time</option>
+        <option value="danger">Delayed</option>
+      </select>
+    </div>
+  </section>
+
+  <!-- Table -->
+  <section class="table-section">
+    <div class="table-container">
+      <table id="dispatchTable">
+        <thead>
+          <tr>
+            <th data-sort="loadNumber" class="sortable">Load #</th>
+            <th data-sort="broker" class="sortable">Broker</th>
+            <th data-sort="truck" class="sortable">Truck</th>
+            <th data-sort="driver" class="sortable">Driver</th>
+            <th data-sort="driverPhone">Phone</th>
+            <th data-sort="statusType" class="sortable">Status</th>
+            <th data-sort="etaValue">ETA/Wait</th>
+            <th colspan="3">Current Stop</th>
+            <th colspan="2">Pickup</th>
+            <th colspan="2">Delivery</th>
+            <th data-sort="rate" class="sortable">Rate</th>
+            <th data-sort="miles" class="sortable">Miles</th>
+            <th>Notes</th>
+            <th class="actions-col">Actions</th>
+          </tr>
+          <tr class="sub-header">
+            <th></th><th></th><th></th><th></th><th></th><th></th><th></th>
+            <th>Location</th><th>Date</th><th>Time</th>
+            <th>Location</th><th>Date/Time</th>
+            <th>Location</th><th>Date/Time</th>
+            <th></th><th></th><th></th><th></th>
+          </tr>
+        </thead>
+        <tbody id="tableBody">
+        </tbody>
+      </table>
+    </div>
+    <div class="table-footer">
+      <span id="rowCount">0 loads</span>
+    </div>
+  </section>
+
+  <!-- Mobile Cards -->
+  <section class="cards-section" id="cardsSection">
+  </section>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="loadModal">
+      <div class="modal-header">
+        <h2 id="modalTitle">Add New Load</h2>
+        <button class="modal-close" id="modalClose">&times;</button>
+      </div>
+      <form id="loadForm">
+        <div class="form-grid">
+          <div class="form-section">
+            <h3>Load Info</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fLoadNumber">Load #</label>
+                <input type="text" id="fLoadNumber" required>
+              </div>
+              <div class="form-group">
+                <label for="fBroker">Broker</label>
+                <input type="text" id="fBroker" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fTruck">Truck #</label>
+                <input type="text" id="fTruck" required>
+              </div>
+              <div class="form-group">
+                <label for="fDriver">Driver</label>
+                <input type="text" id="fDriver" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fDriverPhone">Driver Phone</label>
+                <input type="tel" id="fDriverPhone">
+              </div>
+              <div class="form-group">
+                <label for="fRate">Rate ($)</label>
+                <input type="number" id="fRate" step="0.01" min="0">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fMiles">Miles</label>
+                <input type="number" id="fMiles" min="0">
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3>Status</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fStatusLoc">Location Status</label>
+                <select id="fStatusLoc">
+                  <option value="at">At Stop</option>
+                  <option value="enroute">En Route</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="fStatusType">Type</label>
+                <select id="fStatusType">
+                  <option value="PU">Pickup (PU)</option>
+                  <option value="DEL">Delivery (DEL)</option>
+                  <option value="SO1">Stop Off (SO1)</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fEtaValue">ETA / Wait Time</label>
+                <input type="text" id="fEtaValue" placeholder="e.g. 5:00">
+              </div>
+              <div class="form-group">
+                <label for="fEtaStatus">Condition</label>
+                <select id="fEtaStatus">
+                  <option value="good">On Time</option>
+                  <option value="warning">Warning</option>
+                  <option value="danger">Delayed</option>
+                  <option value="none">N/A</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3>Current Stop</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fCurrentCity">City, State</label>
+                <input type="text" id="fCurrentCity" placeholder="e.g. Fort Smith, AR">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fStopDate">Date</label>
+                <input type="text" id="fStopDate" placeholder="e.g. 3/1">
+              </div>
+              <div class="form-group">
+                <label for="fStopTime">Time</label>
+                <input type="text" id="fStopTime" placeholder="e.g. 10:30 AM">
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3>Pickup</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fPickupCity">City, State</label>
+                <input type="text" id="fPickupCity" placeholder="e.g. Brewton, AL">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fPickupDate">Date</label>
+                <input type="text" id="fPickupDate" placeholder="e.g. 7/19">
+              </div>
+              <div class="form-group">
+                <label for="fPickupTime">Time</label>
+                <input type="text" id="fPickupTime" placeholder="e.g. 8:00 PM">
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3>Delivery</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fDeliveryCity">City, State</label>
+                <input type="text" id="fDeliveryCity" placeholder="e.g. Fort Smith, AR">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fDeliveryDate">Date</label>
+                <input type="text" id="fDeliveryDate" placeholder="e.g. 7/21">
+              </div>
+              <div class="form-group">
+                <label for="fDeliveryTime">Time</label>
+                <input type="text" id="fDeliveryTime" placeholder="e.g. 10:30 AM">
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section full-width">
+            <h3>Notes</h3>
+            <div class="form-group">
+              <textarea id="fNotes" rows="3" placeholder="Additional notes..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="modalCancel">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="modalSave">Save Load</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation -->
+  <div class="modal-overlay" id="deleteOverlay">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h2>Delete Load</h2>
+        <button class="modal-close" id="deleteClose">&times;</button>
+      </div>
+      <p class="delete-msg">Are you sure you want to delete load <strong id="deleteLoadNum"></strong>? This action cannot be undone.</p>
+      <div class="modal-footer">
+        <button class="btn btn-outline" id="deleteCancelBtn">Cancel</button>
+        <button class="btn btn-danger" id="deleteConfirmBtn">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
